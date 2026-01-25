@@ -1,0 +1,18 @@
+# local caches / envs
+.cache/
+.conda/
+__pycache__/
+*.pyc
+
+# python env / build artifacts (optional but common)
+.venv/
+venv/
+.env/
+dist/
+build/
+*.egg-info/
+
+# OS/editor junk
+.DS_Store
+.idea/
+.vscode/
