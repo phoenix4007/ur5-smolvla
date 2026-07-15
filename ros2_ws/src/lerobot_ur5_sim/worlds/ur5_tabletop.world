@@ -1,0 +1,116 @@
+<sdf version='1.7'>
+  <world name='ur5_tabletop'>
+    <physics name='default_physics' default='0' type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <gravity>0 0 -9.8</gravity>
+
+    <scene>
+      <ambient>0.7 0.7 0.7 1</ambient>
+      <background>0.85 0.85 0.85 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <plugin name='gazebo_ros_state' filename='libgazebo_ros_state.so'/>
+    <plugin name='gazebo_link_attacher' filename='libgazebo_link_attacher.so'/>
+
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://target_table</uri>
+      <name>target_table</name>
+      <pose>0.66 0 0 0 0 0</pose>
+    </include>
+
+    <model name='red_bin'>
+      <static>1</static>
+      <pose>0.460000 -0.040000 0.789000 0 0 0</pose>
+      <link name='link'>
+        <collision name='base_collision'><geometry><box><size>0.150 0.150 0.004</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_f'><pose>0 0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_b'><pose>0 -0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_l'><pose>-0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_r'><pose>0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <visual name='base_visual'><geometry><box><size>0.150 0.150 0.004</size></box></geometry><material><ambient>0.84 0.15 0.15 1</ambient><diffuse>0.84 0.15 0.15 1</diffuse></material></visual>
+        <visual name='wall_f_visual'><pose>0 0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><material><ambient>0.84 0.15 0.15 1</ambient><diffuse>0.84 0.15 0.15 1</diffuse></material></visual>
+        <visual name='wall_b_visual'><pose>0 -0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><material><ambient>0.84 0.15 0.15 1</ambient><diffuse>0.84 0.15 0.15 1</diffuse></material></visual>
+        <visual name='wall_l_visual'><pose>-0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><material><ambient>0.84 0.15 0.15 1</ambient><diffuse>0.84 0.15 0.15 1</diffuse></material></visual>
+        <visual name='wall_r_visual'><pose>0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><material><ambient>0.84 0.15 0.15 1</ambient><diffuse>0.84 0.15 0.15 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name='green_bin'>
+      <static>1</static>
+      <pose>0.660000 -0.040000 0.789000 0 0 0</pose>
+      <link name='link'>
+        <collision name='base_collision'><geometry><box><size>0.150 0.150 0.004</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_f'><pose>0 0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_b'><pose>0 -0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_l'><pose>-0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <collision name='wall_r'><pose>0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <visual name='base_visual'><geometry><box><size>0.150 0.150 0.004</size></box></geometry><material><ambient>0.16 0.64 0.21 1</ambient><diffuse>0.16 0.64 0.21 1</diffuse></material></visual>
+        <visual name='wall_f_visual'><pose>0 0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><material><ambient>0.16 0.64 0.21 1</ambient><diffuse>0.16 0.64 0.21 1</diffuse></material></visual>
+        <visual name='wall_b_visual'><pose>0 -0.073 0.020 0 0 0</pose><geometry><box><size>0.150 0.004 0.040</size></box></geometry><material><ambient>0.16 0.64 0.21 1</ambient><diffuse>0.16 0.64 0.21 1</diffuse></material></visual>
+        <visual name='wall_l_visual'><pose>-0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><material><ambient>0.16 0.64 0.21 1</ambient><diffuse>0.16 0.64 0.21 1</diffuse></material></visual>
+        <visual name='wall_r_visual'><pose>0.073 0 0.020 0 0 0</pose><geometry><box><size>0.004 0.150 0.040</size></box></geometry><material><ambient>0.16 0.64 0.21 1</ambient><diffuse>0.16 0.64 0.21 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name='red_cube'>
+      <static>0</static>
+      <allow_auto_disable>false</allow_auto_disable>
+      <pose>0.550000 0.020000 0.815500 0 0 0</pose>
+      <link name='link'>
+        <inertial><mass>0.08</mass><inertia><ixx>0.00005</ixx><iyy>0.00005</iyy><izz>0.00005</izz></inertia></inertial>
+        <collision name='collision'><max_contacts>10</max_contacts><geometry><box><size>0.057 0.057 0.057</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <visual name='visual'><geometry><box><size>0.057 0.057 0.057</size></box></geometry><material><ambient>0.84 0.15 0.15 1</ambient><diffuse>0.84 0.15 0.15 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name='green_cube'>
+      <static>0</static>
+      <allow_auto_disable>false</allow_auto_disable>
+      <pose>0.720000 0.080000 0.815500 0 0 0</pose>
+      <link name='link'>
+        <inertial><mass>0.08</mass><inertia><ixx>0.00005</ixx><iyy>0.00005</iyy><izz>0.00005</izz></inertia></inertial>
+        <collision name='collision'><max_contacts>10</max_contacts><geometry><box><size>0.057 0.057 0.057</size></box></geometry><surface><friction><ode><mu>1</mu><mu2>1</mu2><fdir1>0 0 0</fdir1><slip1>0</slip1><slip2>0</slip2></ode><torsional><coefficient>1</coefficient><patch_radius>0</patch_radius><surface_radius>0</surface_radius><use_patch_radius>1</use_patch_radius><ode><slip>0</slip></ode></torsional></friction><bounce><restitution_coefficient>0</restitution_coefficient><threshold>1e+06</threshold></bounce><contact><collide_without_contact>0</collide_without_contact><collide_without_contact_bitmask>1</collide_without_contact_bitmask><collide_bitmask>1</collide_bitmask><ode><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd><max_vel>0.01</max_vel><min_depth>0</min_depth></ode><bullet><split_impulse>1</split_impulse><split_impulse_penetration_threshold>-0.01</split_impulse_penetration_threshold><soft_cfm>0</soft_cfm><soft_erp>0.2</soft_erp><kp>1e+13</kp><kd>1</kd></bullet></contact></surface></collision>
+        <visual name='visual'><geometry><box><size>0.057 0.057 0.057</size></box></geometry><material><ambient>0.16 0.64 0.21 1</ambient><diffuse>0.16 0.64 0.21 1</diffuse></material></visual>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -1,0 +1,130 @@
+<?xml version='1.0'?>
+<sdf version='1.6'>
+  <model name='target_table'>
+    <static>1</static>
+    <allow_auto_disable>1</allow_auto_disable>
+    <link name='link'>
+      <self_collide>0</self_collide>
+      <enable_wind>0</enable_wind>
+      <kinematic>0</kinematic>
+      <pose frame=''>0 0 0 0 0 0</pose>
+      <gravity>1</gravity>
+      <inertial>
+        <mass>80</mass>
+        <pose frame=''>0 0 0.45 0 0 0</pose>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+      </inertial>
+
+      <collision name='table_top_collision'>
+        <pose frame=''>0 0 0.762 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.0 1.2 0.05</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='table_top_visual'>
+        <pose frame=''>0 0 0.762 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.0 1.2 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.57 0.46 0.36 1</ambient>
+          <diffuse>0.57 0.46 0.36 1</diffuse>
+          <specular>0.05 0.05 0.05 1</specular>
+        </material>
+      </visual>
+
+      <collision name='leg_fl_collision'>
+        <pose frame=''>0.44 0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='leg_fr_collision'>
+        <pose frame=''>0.44 -0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='leg_rl_collision'>
+        <pose frame=''>-0.44 0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name='leg_rr_collision'>
+        <pose frame=''>-0.44 -0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name='leg_fl_visual'>
+        <pose frame=''>0.44 0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.30 0.30 1</ambient>
+          <diffuse>0.30 0.30 0.30 1</diffuse>
+        </material>
+      </visual>
+      <visual name='leg_fr_visual'>
+        <pose frame=''>0.44 -0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.30 0.30 1</ambient>
+          <diffuse>0.30 0.30 0.30 1</diffuse>
+        </material>
+      </visual>
+      <visual name='leg_rl_visual'>
+        <pose frame=''>-0.44 0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.30 0.30 1</ambient>
+          <diffuse>0.30 0.30 0.30 1</diffuse>
+        </material>
+      </visual>
+      <visual name='leg_rr_visual'>
+        <pose frame=''>-0.44 -0.54 0.3685 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 0.06 0.737</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.30 0.30 0.30 1</ambient>
+          <diffuse>0.30 0.30 0.30 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

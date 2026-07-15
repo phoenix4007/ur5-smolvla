@@ -1,0 +1,11 @@
+controller_manager:
+  ros__parameters:
+
+    update_rate: 250 #Hz
+
+    robotiq_controller_LKJ:
+      type: position_controllers/GripperActionController
+
+robotiq_controller_LKJ:
+  ros__parameters:
+    joint: robotiq_85_left_knuckle_joint

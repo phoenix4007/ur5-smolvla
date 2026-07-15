@@ -1,0 +1,5 @@
+benchmark_root: /workspace/sim_libero/lerobot-libero/libero/libero
+bddl_files: /workspace/sim_libero/lerobot-libero/libero/libero/bddl_files
+init_states: /workspace/sim_libero/lerobot-libero/libero/libero/init_files
+datasets: /workspace/sim_libero/lerobot-libero/libero/datasets
+assets: /workspace/sim_libero/lerobot-libero/libero/libero/assets

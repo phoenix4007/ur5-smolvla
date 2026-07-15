@@ -1,0 +1,3 @@
+prepend-non-duplicate;PYTHONPATH;/opt/venv/lib/python3.10/site-packages
+prepend-non-duplicate;PYTHONPATH;/opt/venv/lib/python3.10/site-packages/cmeel.prefix/lib/python3.10/site-packages
+prepend-non-duplicate;PATH;/opt/venv/bin

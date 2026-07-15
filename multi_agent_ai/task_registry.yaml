@@ -1,0 +1,171 @@
+project:
+  name: "Sim-to-Real UR5 VLA Exhibit Robot"
+  suite: "libero_ur5_cube_sorting"
+  supported_task_ids: [0, 2]
+  unsupported_reason: >
+    The exhibit currently exposes two behaviorally validated, closest-cube demo
+    skills. The far-cube task variants are kept out of the public demo until
+    their checkpoints and real-table execution gates are validated at the same
+    level.
+
+tasks:
+  0:
+    label: "Red cube demo"
+    color: "red"
+    source_cube: "sorting_cube_red_1"
+    target_bin: "sorting_bin_red_1"
+    task_id: 0
+    canonical_prompt: "Pick the red cube closest to the robot and place it in the red bin"
+    checkpoint_path: "/workspace/outputs/train_kaggle_task0/checkpoints/014000/pretrained_model"
+    aliases:
+      - "red"
+      - "red cube"
+      - "red block"
+      - "red bin"
+      - "move red"
+      - "pick red"
+      - "sort red"
+  2:
+    label: "Green cube demo"
+    color: "green"
+    source_cube: "sorting_cube_green_1"
+    target_bin: "sorting_bin_green_1"
+    task_id: 2
+    canonical_prompt: "Pick the green cube closest to the robot and place it in the green bin"
+    checkpoint_path: "/workspace/outputs/train_kaggle_task2/checkpoints/008000/pretrained_model"
+    aliases:
+      - "green"
+      - "green cube"
+      - "green block"
+      - "green bin"
+      - "move green"
+      - "pick green"
+      - "sort green"
+
+policy_runner:
+  python: "python3"
+  module: "lerobot.scripts.lerobot_eval_smolvla"
+  gazebo_script: "/workspace/lerobot/src/lerobot/scripts/lerobot_eval_smolvla_gazebo.py"
+  outdir: "/workspace/outputs/agentic_exhibit/policy_runs"
+  real_outdir_template: "/workspace/outputs/eval_kaggle_task{task_id}_real/{checkpoint_step}"
+  sim_outdir: "/workspace/outputs/agentic_exhibit/sim_runs"
+  gazebo_outdir: "/workspace/outputs/gazebo"
+  action_trace_path: "/workspace/outputs/latest_policy_actions.jsonl"
+  export_prog_path: "/workspace/ros2_ws/src/ur5_curobo_control/programs/latest_policy_actions.prog"
+  device: "cuda"
+  max_steps: 220
+  episode_length: 220
+  seed: 0
+  # Keep the Streamlit rollout path equivalent to the known-good terminal
+  # command: validate the scene first, then let the runner capture/read the
+  # current digital-twin layout itself instead of injecting a saved snapshot.
+  use_layout_snapshot_json: false
+
+runtime_modes:
+  real:
+    policy_runner: "smolvla_eval"
+    requires_scene_validation: true
+    collector_layout_source: "real"
+    ros_domain_id: 77
+    run_name_prefix: "agentic_real_task"
+  gazebo:
+    policy_runner: "gazebo"
+    requires_scene_validation: false
+    collector_layout_source: "seed"
+    ros_domain_id: 11
+    gazebo_gui: "false"
+    gazebo_headless: "true"
+    run_name_prefix: "agentic_gazebo_task"
+  sim:
+    policy_runner: "smolvla_eval"
+    requires_scene_validation: false
+    collector_layout_source: "seed"
+    ros_domain_id: 11
+    run_name_prefix: "agentic_sim_task"
+
+scene_validation:
+  required_workspace_marker_ids: [0, 1, 2, 3]
+  required_bin_marker_ids: [10, 11]
+  required_bins:
+    - "sorting_bin_red_1"
+    - "sorting_bin_green_1"
+  required_cubes:
+    - "sorting_cube_red_1"
+    - "sorting_cube_red_2"
+    - "sorting_cube_green_1"
+    - "sorting_cube_green_2"
+  stability_frames: 5
+  max_position_std_m: 0.008
+  min_source_cube_gap_m: 0.055
+  min_cube_bin_gap_m: 0.075
+  min_marker_count_for_pass: 6
+  require_bin_markers_for_pass: false
+  overlay_path: "/workspace/outputs/agentic_exhibit/latest_scene_overlay.jpg"
+  snapshot_path: "/workspace/outputs/agentic_exhibit/latest_layout_snapshot.json"
+
+guarded_grasp:
+  max_correction_m: 0.040
+  default_correction_m: 0.010
+  min_correction_m: 0.005
+  auto_xy_alignment_enabled: true
+  board_origin_base_xy_m: [0.17376, -0.29669]
+  board_x_axis_base_xy: [-0.994053, -0.108895]
+  board_y_axis_base_xy: [0.199787, -0.979839]
+  tcp_to_grasp_center_base_xy_m: [0.0, 0.0]
+  guard_before_close_steps: 8
+  rejoin_after_close_steps: 12
+  guarded_descent_m: 0.020
+  min_guarded_descent_m: 0.004
+  max_guarded_descent_m: 0.070
+  lift_after_grasp_m: 0.015
+  retry_lift_m: 0.030
+  max_retries: 2
+  gripper_wait_s: 0.35
+  wrist_3_offset_deg: 90.0
+  gripper_closed_miss_threshold: 0.92
+  gripper_min_contact_closedness: 0.10
+  require_gripper_state_for_success: false
+  base_frame: "base_link"
+  tcp_frame: "tool0"
+  grasp_center_frame: "EE_robotiq_2f85"
+  grasp_center_frames:
+    - "robotiq_85_left_finger_tip_link"
+    - "robotiq_85_right_finger_tip_link"
+  gripper_joint_names:
+    - "robotiq_85_left_knuckle_joint"
+    - "robotiq_85_left_finger_tip_joint"
+    - "finger_joint"
+    - "robotiq_2f_85_left_knuckle_joint"
+  safe_clearance_m: 0.020
+  cube_top_z_base_m: -0.5125
+  tf_lookup_timeout_s: 2.0
+  tf_guard_timeout_s: 45.0
+  tf_descending_samples: 3
+  pregrasp_timeout_s: 90.0
+  guarded_attempt_timeout_s: 60.0
+  retry_reset_timeout_s: 30.0
+  rejoin_timeout_s: 60.0
+  postgrasp_timeout_s: 180.0
+  output_dir: "/workspace/ros2_ws/src/ur5_curobo_control/programs"
+  allow_real_execution_default: false
+  vision_servo_enabled: true
+
+vision_servo:
+  approach_speed: 0.12
+  descent_speed: 0.10
+  final_descent_speed: 0.05
+  lift_speed: 0.10
+  xy_correction_segments: 2
+  descent_split_ratio: 0.65
+  post_open_wait_s: 0.15
+  post_xy_wait_s: 0.08
+  post_approach_wait_s: 0.08
+  smooth_rejoin_waypoints: 5
+  smooth_rejoin_speed_start: 0.10
+  smooth_rejoin_speed_end: 0.22
+  safe_height_tolerance_m: 0.012
+  max_safe_height_adjust_m: 0.080
+  safe_height_adjust_speed: 0.08
+  safe_height_adjust_timeout_s: 30.0
+  executor_ready_timeout_s: 45.0
+  allow_manual_correction_fallback: false

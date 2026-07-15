@@ -1,0 +1,89 @@
+(define (problem Tri_Color_Cube_Sorting_Manipulation)
+  (:domain robosuite)
+  (:language Pick the green cube and place it in the green bin)
+(:regions
+      (red_bin_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.308 -0.158 -0.292 -0.142)
+            )
+          )
+      )
+      (green_bin_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.108 -0.158 -0.092 -0.142)
+            )
+          )
+      )
+      (blue_bin_init_region
+          (:target main_table)
+          (:ranges (
+              (0.092 -0.158 0.108 -0.142)
+            )
+          )
+      )
+      (red_cube_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.308 0.112 -0.292 0.128)
+            )
+          )
+      )
+      (green_cube_init_region
+          (:target main_table)
+          (:ranges (
+              (-0.108 0.112 -0.092 0.128)
+            )
+          )
+      )
+      (blue_cube_init_region
+          (:target main_table)
+          (:ranges (
+              (0.092 0.112 0.108 0.128)
+            )
+          )
+      )
+      (contain_region
+          (:target sorting_bin_red_1)
+      )
+      (contain_region
+          (:target sorting_bin_green_1)
+      )
+      (contain_region
+          (:target sorting_bin_blue_1)
+      )
+    )
+
+  (:fixtures
+    main_table - table
+    sorting_bin_red_1 - sorting_bin_red
+    sorting_bin_green_1 - sorting_bin_green
+    sorting_bin_blue_1 - sorting_bin_blue
+  )
+
+  (:objects
+    sorting_cube_red_1 - sorting_cube_red
+    sorting_cube_green_1 - sorting_cube_green
+    sorting_cube_blue_1 - sorting_cube_blue
+  )
+
+  (:obj_of_interest
+    sorting_cube_green_1
+    sorting_bin_green_1
+  )
+
+  (:init
+    (On sorting_bin_red_1 main_table_red_bin_init_region)
+    (On sorting_bin_green_1 main_table_green_bin_init_region)
+    (On sorting_bin_blue_1 main_table_blue_bin_init_region)
+    (On sorting_cube_red_1 main_table_red_cube_init_region)
+    (On sorting_cube_green_1 main_table_green_cube_init_region)
+    (On sorting_cube_blue_1 main_table_blue_cube_init_region)
+  )
+
+  (:goal
+    (And (In sorting_cube_green_1 sorting_bin_green_1_contain_region))
+  )
+
+)

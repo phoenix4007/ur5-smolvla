@@ -1,0 +1,32 @@
+<mujoco model="sorting_cube_blue">
+  <worldbody>
+    <body>
+      <body name="object">
+        <inertial pos="0 0 0" mass="0.08" diaginertia="0.00005 0.00005 0.00005" />
+        <geom
+          name="sorting_cube_blue_visual"
+          type="box"
+          group="1"
+          size="0.0285 0.0285 0.0285"
+          contype="0"
+          conaffinity="0"
+          rgba="0.15 0.34 0.87 1"
+        />
+        <geom
+          name="sorting_cube_blue_collision"
+          type="box"
+          group="0"
+          size="0.0285 0.0285 0.0285"
+          density="450"
+          friction="0.95 0.3 0.1"
+          solimp="0.998 0.998 0.001"
+          solref="0.001 1"
+          rgba="0.15 0.34 0.87 0.2"
+        />
+      </body>
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 -0.0285" name="bottom_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0 0 0.0285" name="top_site" />
+      <site rgba="0 0 0 0" size="0.005" pos="0.0285 0.0285 0" name="horizontal_radius_site" />
+    </body>
+  </worldbody>
+</mujoco>

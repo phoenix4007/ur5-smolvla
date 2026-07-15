@@ -1,0 +1,41 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python, test, and notebook caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.hydra/
+
+# Build and package artifacts
+build/
+dist/
+*.egg-info/
+
+# Generated datasets, experiment outputs, and logs
+datasets/
+results/
+outputs/
+wandb/
+experiments/
+experiments_saved/
+logs/
+*.log
+*.mp4
+/MUJOCO_LOG.TXT
+
+# Downloaded model dependencies
+clip/
+gpt/
+bert/
+
+# Editor and temporary files
+.vscode/
+*~

@@ -1,0 +1,133 @@
+huggingface:
+  dataset_repo: phoenix4007/base_tri_color_ep300
+  dataset_private: false
+  model_repo: phoenix4007/hf_base_tri_color_ep300
+  model_private: false
+  checkpoint_repo: phoenix4007/kaggle_bridge_train_base_tri_color_ep300
+  checkpoint_private: false
+  tunnel_repo: phoenix4007/kaggle_bridge_train_base_tri_color_ep300
+  tunnel_private: false
+kaggle:
+  kernels:
+    train: amehmood63/lerobot-smolvla-train-base-tri-color-ep300
+    inference: amehmood63/lerobot-smolvla-inference-base-tri-color-ep300
+  secrets:
+    hf_token: HF_TOKEN
+    ngrok_auth_token: NGROK_AUTH_TOKEN
+  dataset_sources: []
+  competition_sources: []
+  kernel_sources: []
+  model_sources: []
+runtime:
+  install_spec: auto
+  hf_download:
+    enabled: true
+    xet_high_performance: true
+    num_concurrent_range_gets: 32
+    hub_download_timeout: 60
+    hub_etag_timeout: 30
+  extra_pip_packages:
+  - hf-xet>=1.1.0
+  uninstall_packages:
+  - torch
+  - torchvision
+  - torchaudio
+  - triton
+  torch_packages:
+  - torch==2.7.1
+  - torchvision==0.22.1
+  - torchaudio==2.7.1
+  torch_index_url: https://download.pytorch.org/whl/cu126
+lerobot:
+  local_dataset_path: /workspace/outputs/lerobot_datasets/tri_color_ep300
+  policy:
+    type: smolvla
+    path: lerobot/smolvla_base
+    n_action_steps: 1
+    device: cuda
+    use_amp: true
+  training:
+    batch_size: 32
+    steps: 20000
+    job_name: base_tri_color_ep300_fullft
+    num_workers: 0
+    save_freq: 2000
+    seed: 0
+    image_transforms: false
+    upload_checkpoints: true
+    resume_from_latest_checkpoint: false
+    checkpoint_upload_interval_sec: 60
+    extra_cli_args:
+    - --dataset.video_backend=pyav
+    - --policy.chunk_size=20
+    - --policy.n_action_steps=1
+    - --policy.use_peft=false
+    - --policy.train_expert_only=false
+    - --policy.freeze_vision_encoder=true
+libero:
+  task_suite: tri_color_cube_sorting
+  task_id: 0
+  use_canonical_prompt: true
+  prompt_override: null
+  language_instruction: null
+  num_eval_episodes: 20
+  max_steps_per_episode: 250
+  camera_name: agentview_image,robot0_eye_in_hand_image
+  camera_keys:
+  - observation.images.image
+  - observation.images.image2
+  robot_state_key: observation.state
+  observation_width: 256
+  observation_height: 256
+  image_size:
+  - 256
+  - 256
+  control_mode: relative
+  fps: 10
+  episode_length: 250
+  seed: 0
+  robot: UR5e
+  init_states: false
+  print_every: 1
+  record_video: true
+  video_camera: agentview_image
+  video_fps: 20
+  video_max_seconds: 5.0
+  video_rotate: 180
+  frame_every: 1
+  collector_warmup_steps: 1
+  collector_warmup_gripper_cmd: -1.0
+  collector_layout_rand: true
+  collector_layout_randomization_mode: uniform
+  collector_layout_uniform_max_candidates: 5000
+  collector_layout_curriculum_mode: none
+  collector_layout_red_bin_x: -0.2
+  collector_layout_red_bin_y: -0.04
+  collector_layout_green_bin_x: 0.0
+  collector_layout_green_bin_y: -0.04
+  collector_layout_grid_x: 14
+  collector_layout_grid_y: 10
+  collector_layout_jitter: 0.004
+  collector_layout_phase_stride: 1
+  collector_layout_cube_stride: 19
+  collector_layout_phase_tries: 96
+  collector_layout_mode_policy: random
+  collector_layout_mirror_mode: none
+  collector_layout_wrong_bin_prob: 0.25
+  collector_layout_rand_settle_steps: 6
+  collector_layout_post_settle_retries: 8
+  collector_layout_sample_tries: 1200
+  collector_layout_min_bin_dist: 0.18
+  collector_layout_min_cube_dist: 0.095
+  collector_layout_min_cube_bin_dist: 0.12
+  collector_layout_side_margin: 0.03
+  collector_layout_global_y_offset: 0.0
+  collector_balance_source_sides: false
+  collector_balance_side_tolerance: 2
+  outdir: outputs/lerobot_eval_smolvla_remote
+  run_name: remote_eval
+inference:
+  server_port: 8000
+  request_timeout_sec: 10.0
+  max_retries: 3
+  use_amp: true

@@ -1,0 +1,9 @@
+# Local bridge dependencies.
+# The Kaggle notebooks install their own runtime packages when they start.
+
+huggingface_hub>=0.30.0
+hf-xet>=1.1.0
+kaggle>=1.6.12
+python-dotenv>=1.0.1
+PyYAML>=6.0.2
+requests>=2.32.0

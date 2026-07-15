@@ -1,0 +1,7 @@
+# Optional agentic exhibit dependencies.
+# Core project dependencies such as OpenCV, ROS2, Streamlit, PyYAML, numpy,
+# LeRobot, and LIBERO are already provided by the project Docker image.
+
+openai>=1.0.0
+streamlit>=1.30.0
+PyYAML>=6.0.2

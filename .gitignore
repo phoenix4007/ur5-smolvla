@@ -1,22 +1,77 @@
-# local caches / envs
+# Secrets and local authentication
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/kaggle.json
+**/.kaggle/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local agent/tool state, environments, and caches
+.agents/
+.codex/
+.hfupload/
+.nested-git-backups/
 .cache/
 .conda/
-__pycache__/
-*.pyc
-
-# python env / build artifacts (optional but common)
 .venv/
+.venv_*/
 venv/
-.env/
-dist/
+/env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Build and package artifacts
 build/
+dist/
 *.egg-info/
 
-# OS/editor junk
+# Runtime outputs, datasets, videos, checkpoints, and experiment logs
+outputs/
+lerobot-remote/artifacts/
+lerobot-remote/rendered/
+lerobot-remote/checkpoints_hf/
+lerobot-remote/latest_checkpoint_manifest/
+lerobot-remote/checkpoint_pull_kaggle/
+wandb/
+logs/
+*.log
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.engine
+
+# Upstream LeRobot LFS test-fixture pointers (binary objects are not vendored)
+/lerobot/tests/artifacts/cameras/*.png
+/lerobot/tests/artifacts/cameras/*.bag
+
+# ROS 2 / colcon generated trees (keep ros2_ws/src tracked)
+/ros2_ws/build*/
+/ros2_ws/install/
+/ros2_ws/log/
+
+# OS and editor files
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
+*.swp
+*~
 
-#files
+# Retired local-only notes
 LeRobot_UR5_Guide.md
 history.md

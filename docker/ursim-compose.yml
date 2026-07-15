@@ -1,0 +1,19 @@
+services:
+  ursim:
+    image: universalrobots/ursim_e-series
+    container_name: ursim
+    ports:
+      - "5900:5900"
+      - "6080:6080"
+    volumes:
+      - ${HOME}/.ursim/urcaps:/urcaps
+      - ${HOME}/.ursim/programs:/ursim/programs
+    networks:
+      ursim_net:
+        ipv4_address: 192.168.56.101
+
+networks:
+  ursim_net:
+    ipam:
+      config:
+        - subnet: 192.168.56.0/24

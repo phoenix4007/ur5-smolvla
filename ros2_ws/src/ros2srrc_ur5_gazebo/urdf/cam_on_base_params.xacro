@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+    <!-- Match the official LIBERO `agentview` camera from
+         libero_tabletop_manipulation.py in Gazebo world coordinates.
+         LIBERO stores the MuJoCo camera quaternion in the cube-sorting task/table frame:
+           pos=[0.70, 0.0, 1.70]
+           quat=[0.6380177736282349, 0.3048497438430786, 0.30484986305236816, 0.6380177736282349] (wxyz)
+         Two details matter:
+           1. Gazebo tabletop center is offset by +0.66m in x.
+           2. MuJoCo cameras look along camera-frame -Z, while ROS optical
+              cameras follow +Z forward, +X right, +Y down.
+         The values below therefore convert the official MuJoCo camera pose
+         into the Gazebo `base_camera_link` pose, compensating for the fixed
+         `base_camera_optical_joint` rotation. -->
+    <xacro:property name="cam_base_px" value="1.36" />
+    <xacro:property name="cam_base_py" value="0.0" />
+    <xacro:property name="cam_base_pz" value="1.70" />
+    <xacro:property name="cam_base_or" value="-0.0006439199038077728" />
+    <xacro:property name="cam_base_op" value="0.6801189262183713" />
+    <xacro:property name="cam_base_oy" value="3.1405686317169104" />
+    <xacro:property name="parent_base" value="world" />
+</robot>

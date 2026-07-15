@@ -1,0 +1,84 @@
+(define (problem LIBERO_Cube_Sorting_Manipulation)
+  (:domain robosuite)
+  (:language Pick the green cube closest to the robot and place it in the green bin)
+(:regions
+      (red_bin_init_region
+          (:target main_table)
+          (:ranges (
+              (0.087 0.034 0.103 0.050)
+            )
+          )
+      )
+      (green_bin_init_region
+          (:target main_table)
+          (:ranges (
+              (0.004 -0.127 0.020 -0.111)
+            )
+          )
+      )
+      (red_cube_front_region
+          (:target main_table)
+          (:ranges (
+              (-0.106 -0.242 -0.090 -0.226)
+            )
+          )
+      )
+      (red_cube_rear_region
+          (:target main_table)
+          (:ranges (
+              (-0.149 -0.125 -0.133 -0.109)
+            )
+          )
+      )
+      (green_cube_front_region
+          (:target main_table)
+          (:ranges (
+              (0.133 -0.210 0.149 -0.194)
+            )
+          )
+      )
+      (green_cube_rear_region
+          (:target main_table)
+          (:ranges (
+              (0.162 -0.092 0.178 -0.076)
+            )
+          )
+      )
+      (contain_region
+          (:target sorting_bin_red_1)
+      )
+      (contain_region
+          (:target sorting_bin_green_1)
+      )
+    )
+
+  (:fixtures
+    main_table - table
+    sorting_bin_red_1 - sorting_bin_red
+    sorting_bin_green_1 - sorting_bin_green
+  )
+
+  (:objects
+    sorting_cube_red_1 sorting_cube_red_2 - sorting_cube_red
+    sorting_cube_green_1 sorting_cube_green_2 - sorting_cube_green
+  )
+
+  (:obj_of_interest
+    sorting_cube_green_1
+    sorting_bin_green_1
+  )
+
+  (:init
+    (On sorting_bin_red_1 main_table_red_bin_init_region)
+    (On sorting_bin_green_1 main_table_green_bin_init_region)
+    (On sorting_cube_red_1 main_table_red_cube_front_region)
+    (On sorting_cube_red_2 main_table_red_cube_rear_region)
+    (On sorting_cube_green_1 main_table_green_cube_front_region)
+    (On sorting_cube_green_2 main_table_green_cube_rear_region)
+  )
+
+  (:goal
+    (And (In sorting_cube_green_1 sorting_bin_green_1_contain_region))
+  )
+
+)
