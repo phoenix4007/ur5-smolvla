@@ -10,7 +10,6 @@ authors = [
     { name = "Jade Choghari", email = "jade.choghari@huggingface.co" },
 ]
 license = { text = "MIT" }
-readme = "README.md"
 requires-python = ">=3.8"
 
 dependencies = [

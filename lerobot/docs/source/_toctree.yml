@@ -115,8 +115,6 @@
     title: Updating Feetech Firmware
   title: "Resources"
 - sections:
-  - local: contributing
-    title: Contribute to LeRobot
   - local: backwardcomp
     title: Backward compatibility
   title: "About"

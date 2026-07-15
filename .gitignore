@@ -75,3 +75,12 @@ Thumbs.db
 # Retired local-only notes
 LeRobot_UR5_Guide.md
 history.md
+
+# Content intentionally excluded from this repository
+*.md
+*.MD
+*.xlsx
+/tasks/
+/generated_assets/
+/test_lerobot.py
+/lerobot-remote/config.yaml

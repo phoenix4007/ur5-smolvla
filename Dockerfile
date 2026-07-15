@@ -119,7 +119,6 @@ ARG CUROBO_VERSION=v0.7.7
 
 COPY ./lerobot/pyproject.toml /tmp/lerobot/pyproject.toml
 COPY ./lerobot/setup.py /tmp/lerobot/setup.py
-COPY ./lerobot/README.md /tmp/lerobot/README.md
 COPY ./lerobot/LICENSE /tmp/lerobot/LICENSE
 COPY ./lerobot/MANIFEST.in /tmp/lerobot/MANIFEST.in
 COPY ./lerobot/src /tmp/lerobot/src

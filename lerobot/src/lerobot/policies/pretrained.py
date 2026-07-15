@@ -260,7 +260,7 @@ class PreTrainedPolicy(nn.Module, HubMixin, abc.ABC):
         )
 
         template_card = (
-            files("lerobot.templates").joinpath("lerobot_modelcard_template.md").read_text(encoding="utf-8")
+            files("lerobot.templates").joinpath("lerobot_modelcard_template.txt").read_text(encoding="utf-8")
         )
         card = ModelCard.from_template(card_data, template_str=template_card)
         card.validate()

@@ -9,16 +9,7 @@ from typing import Any
 from .config import REPO_ROOT, ensure_output_dir
 
 
-DOC_PATHS = [
-    "AUTOMATIC_DATASET_COLLECTION_CHAPTER.md",
-    "THESIS_CHAPTER_TASK0_FINE_TUNING.md",
-    "LIBERO_UR5_CUBE_SORTING_ENV.md",
-    "DIGITAL_TWIN_SETUP.md",
-    "REAL_UR5_URSIM_WORKFLOW.md",
-    "PI05_UR5_CUBE_SORTING_WORKFLOW.md",
-    "lerobot-remote/README.md",
-    "tasks/lessons.md",
-]
+DOC_PATHS: list[str] = []
 
 
 STOPWORDS = {

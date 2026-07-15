@@ -88,7 +88,7 @@ def decode_video_frames_torchvision(
     (note that you need to compile against ffmpeg<4.3)
 
     While both use cpu, "video_reader" is supposedly faster than "pyav" but requires additional setup.
-    For more info on video decoding, see `benchmarks/video/README.md`
+    For more information on video decoding, run the video benchmark with `--help`.
 
     See torchvision doc for more info on these two backends:
     https://pytorch.org/vision/0.18/index.html?highlight=backend#torchvision.set_video_backend
@@ -313,7 +313,7 @@ def encode_video_frames(
     overwrite: bool = False,
     preset: int | None = None,
 ) -> None:
-    """More info on ffmpeg arguments tuning on `benchmarks/video/README.md`"""
+    """Return ffmpeg arguments tuned for the requested encoding settings."""
     # Check encoder availability
     if vcodec not in ["h264", "hevc", "libsvtav1"]:
         raise ValueError(f"Unsupported video codec: {vcodec}. Supported codecs are: h264, hevc, libsvtav1.")

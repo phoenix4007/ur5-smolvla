@@ -975,7 +975,7 @@ def create_lerobot_dataset_card(
         ],
     )
 
-    card_template = (importlib.resources.files("lerobot.datasets") / "card_template.md").read_text()
+    card_template = (importlib.resources.files("lerobot.datasets") / "card_template.txt").read_text()
 
     return DatasetCard.from_template(
         card_data=card_data,
