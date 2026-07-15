@@ -79,6 +79,7 @@ history.md
 # Content intentionally excluded from this repository
 *.md
 *.MD
+!/README.md
 *.xlsx
 /tasks/
 /generated_assets/
