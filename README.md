@@ -53,7 +53,7 @@ flowchart LR
 | `lerobot-remote/pipeline` | Remote training: dataset upload, Kaggle notebook generation and run orchestration |
 | `ros2_ws/src/lerobot_smolvla_bridge` | ROS 2 node that runs the SmolVLA policy and publishes joint trajectories; action-trace replay; launch files for Gazebo, fake hardware, URSim and the real driver |
 | `ros2_ws/src/lerobot_ur5_sim` | Gazebo worlds, models and launch files for the UR5 scene |
-| `ros2_ws/src/ur5_curobo_control` | cuRobo-backed program executor for real-robot execution (adapted from the lab's UR5 stack) |
+| `ros2_ws/src/ur5_curobo_control` | cuRobo-backed program executor for real-robot execution (adapted from Senior Lecturer Usman Asad's UR5 control stack) |
 | `ros2_ws/src/ros2srrc_*`, `ros2_LinkAttacher` | UR5 and gripper models and the Gazebo attach plugin |
 | `multi_agent_ai` | LLM agent layer for live demos: task grounding, digital-twin scene validation and guarded grasp execution |
 | `scripts` | Dataset audits, evaluation sweeps, and policy-action replay to the UR driver |
@@ -82,5 +82,6 @@ bash scripts/run_libero_ur5_sorting_pipeline.sh
 Final-year project, B.E. Mechatronics Engineering, College of Electrical & Mechanical Engineering, NUST (2026).
 
 - **Team:** Muhammad Fahad Akram, Muhammad Hasham Tahir
-- **Supervisors:** Dr. Zohaib Riaz and Dr. Ayesha Zeb, with lab support from Usman Asad
+- **Supervisors:** Dr. Zohaib Riaz and Dr. Ayesha Zeb
+- **Special thanks:** Senior Lecturer Usman Asad
 - **Built on:** [LeRobot and SmolVLA](https://github.com/huggingface/lerobot) (Hugging Face), [LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO), [ros2_SimRealRobotControl](https://github.com/IFRA-Cranfield/ros2_SimRealRobotControl) and [ros2_LinkAttacher](https://github.com/IFRA-Cranfield/ros2_LinkAttacher) (IFRA-Cranfield), the Universal Robots ROS 2 driver and NVIDIA cuRobo. Third-party components keep their own licences.
