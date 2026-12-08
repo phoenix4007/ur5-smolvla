@@ -8,6 +8,8 @@ Fine-tuning a vision-language-action (VLA) model for **language-conditioned pick
 
 <sub>Left: the policy in simulation. Right: the physical UR5 executing the action sequence the policy produced in simulation, on a table layout matched through ArUco markers. Separate recordings, aligned for comparison.</sub>
 
+**[▶ Watch the full demo video](docs/media/fyp_demo.mp4)**: simulation and the physical UR5 side by side, step by step.
+
 ## Highlights
 
 - **72% task success** on the primary pick-and-place task over **200 randomized simulated episodes**, after 16k training steps (13% at 2k steps).
@@ -61,7 +63,7 @@ flowchart LR
 ## Quick start
 
 ```bash
-git clone https://github.com/phoenix4007/UR5.git && cd UR5
+git clone https://github.com/phoenix4007/ur5-smolvla.git && cd ur5-smolvla
 
 # ROS 2 Humble image with the Python environment baked in
 docker build -t lerobot-ur5-sim .
