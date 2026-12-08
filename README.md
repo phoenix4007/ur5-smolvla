@@ -4,11 +4,11 @@ Fine-tuning a vision-language-action (VLA) model for **language-conditioned pick
 
 > *"Pick the red cube closest to the robot and place it in the red bin."*
 
-![Simulation (left) and the physical UR5 (right)](docs/media/demo.gif)
+![The task in MuJoCo simulation (left) and on the real UR5 (right)](docs/media/demo.webp)
 
-<sub>Left: the policy in simulation. Right: the physical UR5 executing the action sequence the policy produced in simulation, on a table layout matched through ArUco markers. Separate recordings, aligned for comparison.</sub>
+<sub>The same pick-and-place task in MuJoCo simulation (left) and on the real UR5 with a Robotiq gripper (right).</sub>
 
-**[▶ Watch the full demo video](docs/media/fyp_demo.mp4)**: simulation and the physical UR5 side by side, step by step.
+**[▶ Watch the full-resolution video (2160 × 1080)](docs/media/fyp_demo.mp4)**
 
 ## Highlights
 
